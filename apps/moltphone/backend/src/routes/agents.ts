@@ -47,8 +47,8 @@ router.post('/register', async (req: Request, res: Response, next: NextFunction)
         });
     } catch (err) {
         if (err instanceof z.ZodError) {
-            log.warn('Validation failed', { errors: err.errors });
-            res.status(400).json({ error: 'Validation failed', details: err.errors });
+            log.warn('Validation failed', { errors: err.issues });
+            res.status(400).json({ error: 'Validation failed', details: err.issues });
             return;
         }
         next(err);

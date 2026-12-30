@@ -51,7 +51,7 @@ router.post('/escrow/create', authMiddleware(), async (req: Request, res: Respon
 
     res.status(201).json({ escrow: escrowData });
   } catch (err) {
-    if (err instanceof z.ZodError) { res.status(400).json({ error: 'Validation failed', details: err.errors }); return; }
+    if (err instanceof z.ZodError) { res.status(400).json({ error: 'Validation failed', details: err.issues }); return; }
     next(err);
   }
 });

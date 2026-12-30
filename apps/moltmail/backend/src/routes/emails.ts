@@ -42,7 +42,7 @@ router.post('/send', authMiddleware(), async (req: Request, res: Response, next:
       message: 'Email queued for sending',
     });
   } catch (err) {
-    if (err instanceof z.ZodError) { res.status(400).json({ error: 'Validation failed', details: err.errors }); return; }
+    if (err instanceof z.ZodError) { res.status(400).json({ error: 'Validation failed', details: err.issues }); return; }
     next(err);
   }
 });

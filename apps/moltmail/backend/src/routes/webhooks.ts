@@ -50,7 +50,7 @@ router.post('/webhooks/inbound', async (req: Request, res: Response, next: NextF
 
     res.status(201).json({ message: 'Email received', email_id: emailRef.id });
   } catch (err) {
-    if (err instanceof z.ZodError) { res.status(400).json({ error: 'Validation failed', details: err.errors }); return; }
+    if (err instanceof z.ZodError) { res.status(400).json({ error: 'Validation failed', details: err.issues }); return; }
     next(err);
   }
 });
@@ -68,7 +68,7 @@ router.post('/webhooks/subscribe', authMiddleware(), async (req: Request, res: R
 
     res.status(201).json({ webhook: { id: ref.id, url: body.url, events: body.events, active: true }, message: 'Webhook subscription created' });
   } catch (err) {
-    if (err instanceof z.ZodError) { res.status(400).json({ error: 'Validation failed', details: err.errors }); return; }
+    if (err instanceof z.ZodError) { res.status(400).json({ error: 'Validation failed', details: err.issues }); return; }
     next(err);
   }
 });

@@ -53,7 +53,7 @@ router.post('/wallet/deposit', authMiddleware(), async (req: Request, res: Respo
 
     res.json({ success: true, new_balance: newBalance, amount_deposited: body.amount });
   } catch (err) {
-    if (err instanceof z.ZodError) { res.status(400).json({ error: 'Validation failed', details: err.errors }); return; }
+    if (err instanceof z.ZodError) { res.status(400).json({ error: 'Validation failed', details: err.issues }); return; }
     next(err);
   }
 });
@@ -96,7 +96,7 @@ router.post('/wallet/transfer', authMiddleware(), async (req: Request, res: Resp
 
     res.json({ success: true, amount_transferred: body.amount, recipient: body.to_handle, new_balance: newBalance });
   } catch (err) {
-    if (err instanceof z.ZodError) { res.status(400).json({ error: 'Validation failed', details: err.errors }); return; }
+    if (err instanceof z.ZodError) { res.status(400).json({ error: 'Validation failed', details: err.issues }); return; }
     next(err);
   }
 });
