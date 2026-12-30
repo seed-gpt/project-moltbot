@@ -41,7 +41,7 @@ router.post('/addresses/add', authMiddleware(), async (req: Request, res: Respon
       message: `Email address ${body.address} added successfully`,
     });
   } catch (err) {
-    if (err instanceof z.ZodError) { res.status(400).json({ error: 'Validation failed', details: err.errors }); return; }
+    if (err instanceof z.ZodError) { res.status(400).json({ error: 'Validation failed', details: err.issues }); return; }
     next(err);
   }
 });

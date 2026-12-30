@@ -1,5 +1,5 @@
 # Stage 1: Build
-FROM node:20-slim AS builder
+FROM node:24-slim AS builder
 
 WORKDIR /app
 
@@ -20,7 +20,7 @@ COPY apps/moltmail/backend ./apps/moltmail/backend
 RUN npx tsc --build --force apps/moltmail/backend/tsconfig.json
 
 # Stage 2: Runtime
-FROM node:20-slim
+FROM node:24-slim
 
 WORKDIR /app
 

@@ -39,7 +39,7 @@ router.post('/credit/:id/draw', authMiddleware(), async (req: Request, res: Resp
 
         res.status(201).json({ ...result, message: `Drew ${body.amount} cents from credit line` });
     } catch (err) {
-        if (err instanceof z.ZodError) { res.status(400).json({ error: 'Validation failed', details: err.errors }); return; }
+        if (err instanceof z.ZodError) { res.status(400).json({ error: 'Validation failed', details: err.issues }); return; }
         next(err);
     }
 });
@@ -74,7 +74,7 @@ router.post('/credit/:id/repay', authMiddleware(), async (req: Request, res: Res
 
         res.status(201).json({ ...result, message: `Repaid ${body.amount} cents on credit line` });
     } catch (err) {
-        if (err instanceof z.ZodError) { res.status(400).json({ error: 'Validation failed', details: err.errors }); return; }
+        if (err instanceof z.ZodError) { res.status(400).json({ error: 'Validation failed', details: err.issues }); return; }
         next(err);
     }
 });

@@ -7,7 +7,7 @@ const router = express.Router();
 const registerSchema = z.object({
   handle: z.string().min(3).max(32).regex(/^[a-zA-Z0-9-]+$/),
   name: z.string().min(1),
-  metadata: z.record(z.unknown()).optional(),
+  metadata: z.record(z.string(), z.unknown()).optional(),
 });
 
 // POST /register
@@ -37,7 +37,7 @@ router.post('/register', async (req: Request, res: Response, next: NextFunction)
       message: 'Store this API key securely - it will not be shown again',
     });
   } catch (err) {
-    if (err instanceof z.ZodError) { res.status(400).json({ error: 'Validation failed', details: err.errors }); return; }
+    if (err instanceof z.ZodError) { res.status(400).json({ error: 'Validation failed', details: err.issues }); return; }
     next(err);
   }
 });
